@@ -1,0 +1,13 @@
+:root {
+  --navy: #081c43;
+  --blue: #0a2f8f;
+  --bright: #1e66ff;
+  --bright-hover: #1455dc;
+  --pale: #eef4ff;
+  --ink: #152745;
+  --muted: #52627b;
+  --line: #dce5f1;
+  --light-blue: #a7c6ff;
+  --light-text: #d9e6fb;
+  --hero-background: radial-gradient(ellipse at 85% 45%, #164694 0%, #0c285a 35%, var(--navy) 72%);
+}
