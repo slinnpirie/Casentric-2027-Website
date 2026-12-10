@@ -3,12 +3,14 @@ html {
 }
 
 .site-header {
+  --header-side-width: 192px;
   position: sticky;
   top: 0;
   z-index: 5;
   display: flex;
   align-items: center;
   gap: 20px;
+  min-block-size: 100px;
   padding: 10px 5.5vw;
   border-bottom: 1px solid var(--line);
   background: #fff;
@@ -18,6 +20,10 @@ html {
 
 .site-header a {
   text-decoration: none;
+}
+
+.site-header > a:first-child {
+  flex: 0 0 var(--header-side-width);
 }
 
 .site-header__logo {
@@ -51,6 +57,7 @@ html {
 }
 
 .site-header .site-header__action {
+  flex: 0 0 var(--header-side-width);
   padding: 12px 18px;
   border-radius: 30px;
   background: var(--bright);
@@ -68,14 +75,19 @@ html {
   outline-offset: 3px;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   html {
     scroll-padding-top: 100px;
   }
 
   .site-header {
     gap: clamp(6px, 2vw, 16px);
+    min-block-size: 92px;
     padding-inline: 4vw;
+  }
+
+  .site-header > a:first-child {
+    flex-basis: auto;
   }
 
   .site-header__logo {
@@ -84,6 +96,7 @@ html {
 
   .site-header__menu {
     display: block;
+    flex-shrink: 0;
     min-height: 44px;
     margin-left: auto;
     padding: 6px;
@@ -111,8 +124,10 @@ html {
 
   .site-header .site-header__action {
     display: grid;
+    flex-shrink: 1;
     align-items: center;
     min-height: 44px;
+    min-inline-size: 0;
     padding: 6px 12px;
     font-size: 15px;
   }
