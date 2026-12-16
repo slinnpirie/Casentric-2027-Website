@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="assets/site-colors.css">
 <link rel="stylesheet" href="assets/site-header.css">
 <script src="assets/site-header.js" defer></script>
+<script src="assets/site-analytics.js" defer></script>
 </head><body><header class="site-header">
   <a href="#top" aria-label="Casentric homepage">
     <img class="site-header__logo" src="assets/casentric-logo.png" width="965" height="433" alt="">
@@ -104,10 +105,41 @@ const reviewQuestions=[
 ['Consistency','Can effective negotiation practices be identified and replicated across your team?','Identify effective practices and incorporate them into coaching and training.']];
 const reviewOptions=[['Consistently','An established practice across our team.'],['Sometimes','It varies by adjuster or claim.'],['Not yet','This is an opportunity for improvement.']];
 const reviewRoot=document.getElementById('process-review');let reviewStep=0,reviewAnswers=Array(5).fill(null);
+let reviewCompleted = false;
 function renderReview(focus=false){
 if(reviewStep<5){const q=reviewQuestions[reviewStep];reviewRoot.innerHTML=`<div class="review-meta"><span>Question ${reviewStep+1} of 5</span><span>${q[0]}</span></div><div class="review-progress" role="progressbar" aria-label="Review progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${reviewAnswers.filter(a=>a!==null).length}">${reviewQuestions.map((_,i)=>`<span class="${i<=reviewStep?'active':''}"></span>`).join('')}</div><h3 class="review-question" tabindex="-1">${q[1]}</h3><div class="review-options" role="group" aria-label="Select an answer">${reviewOptions.map((o,i)=>`<button type="button" class="review-option" data-answer="${i}" aria-pressed="${reviewAnswers[reviewStep]===i}"><span class="dot" aria-hidden="true"></span><strong>${o[0]}</strong><small>${o[1]}</small></button>`).join('')}</div><div class="review-actions"><button type="button" class="btn secondary" data-back ${reviewStep===0?'disabled':''}>← Back</button><button type="button" class="btn" data-next ${reviewAnswers[reviewStep]===null?'disabled':''}>${reviewStep===4?'View My Insights':'Continue'} →</button></div>`;
-reviewRoot.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{reviewAnswers[reviewStep]=Number(b.dataset.answer);reviewRoot.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reviewRoot.querySelector('[data-next]').disabled=false;});reviewRoot.querySelector('[data-back]').onclick=()=>{if(reviewStep>0){reviewStep--;renderReview(true)}};reviewRoot.querySelector('[data-next]').onclick=()=>{if(reviewAnswers[reviewStep]!==null){reviewStep++;renderReview(true)}};
-}else{const opportunities=reviewQuestions.map((q,i)=>({q,a:reviewAnswers[i]})).filter(x=>x.a>0).sort((a,b)=>b.a-a.a);reviewRoot.innerHTML=`<div class="review-result"><div class="review-meta">Your resolution process</div><h3 tabindex="-1">${opportunities.length?'Your opportunities for improvement':'Build on your established practices'}</h3><p>${opportunities.length?'Based on your responses, these are areas worth examining within your organization.':'Your responses indicate established practices across all five areas. Review comparable closed claims to confirm how consistently those practices are applied.'}</p>${opportunities.map(x=>`<div class="review-insight"><strong>${x.q[0]}</strong><br><small>${x.a===2?'Opportunity to establish a practice':'Opportunity to improve consistency'}</small><p>${x.q[2]}</p></div>`).join('')}<div class="review-actions"><button class="btn secondary" type="button" data-restart>Start Again</button><button class="btn secondary" type="button" data-edit>← Back</button><a class="btn" href="mailto:strategy@casentric.com?subject=Exploring%20Our%20Resolution%20Process">Start a Conversation →</a></div></div>`;reviewRoot.querySelector('[data-restart]').onclick=()=>{reviewStep=0;reviewAnswers.fill(null);renderReview(true)};reviewRoot.querySelector('[data-edit]').onclick=()=>{reviewStep=4;renderReview(true)};}
+reviewRoot.querySelectorAll('[data-answer]').forEach(button => {
+  button.onclick = () => {
+    const isFirstAnswer = reviewAnswers.every(answer => answer === null);
+    reviewAnswers[reviewStep] = Number(button.dataset.answer);
+    if (isFirstAnswer) window.gtag?.('event', 'process_review_start');
+    reviewRoot.querySelectorAll('[data-answer]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    reviewRoot.querySelector('[data-next]').disabled = false;
+  };
+});
+reviewRoot.querySelector('[data-back]').onclick = () => {
+  if (reviewStep > 0) {
+    reviewStep--;
+    renderReview(true);
+  }
+};
+reviewRoot.querySelector('[data-next]').onclick = () => {
+  if (reviewAnswers[reviewStep] === null) return;
+  reviewStep++;
+  if (reviewStep === reviewQuestions.length && !reviewCompleted) {
+    reviewCompleted = true;
+    window.gtag?.('event', 'process_review_complete');
+  }
+  renderReview(true);
+};
+}else{const opportunities=reviewQuestions.map((q,i)=>({q,a:reviewAnswers[i]})).filter(x=>x.a>0).sort((a,b)=>b.a-a.a);reviewRoot.innerHTML=`<div class="review-result"><div class="review-meta">Your resolution process</div><h3 tabindex="-1">${opportunities.length?'Your opportunities for improvement':'Build on your established practices'}</h3><p>${opportunities.length?'Based on your responses, these are areas worth examining within your organization.':'Your responses indicate established practices across all five areas. Review comparable closed claims to confirm how consistently those practices are applied.'}</p>${opportunities.map(x=>`<div class="review-insight"><strong>${x.q[0]}</strong><br><small>${x.a===2?'Opportunity to establish a practice':'Opportunity to improve consistency'}</small><p>${x.q[2]}</p></div>`).join('')}<div class="review-actions"><button class="btn secondary" type="button" data-restart>Start Again</button><button class="btn secondary" type="button" data-edit>← Back</button><a class="btn" href="mailto:strategy@casentric.com?subject=Exploring%20Our%20Resolution%20Process">Start a Conversation →</a></div></div>`;
+reviewRoot.querySelector('[data-restart]').onclick = () => {
+  reviewStep = 0;
+  reviewAnswers.fill(null);
+  reviewCompleted = false;
+  renderReview(true);
+};
+reviewRoot.querySelector('[data-edit]').onclick=()=>{reviewStep=4;renderReview(true)};}
 if(focus)reviewRoot.querySelector('h3').focus({preventScroll:true});
 }renderReview();
 
