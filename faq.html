@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequently Asked Questions | Casentric</title>
+  <link rel="stylesheet" href="assets/site-colors.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <script src="assets/site-header.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 16px/1.6 'Open Sans', Arial, sans-serif; }
+    a { color: inherit; }
+    .faq-wrap { width: min(90%, 54rem); margin-inline: auto; }
+    .faq-intro { padding: clamp(32px, 6vw, 64px) 0; background: var(--hero-background); color: white; }
+    .faq-intro h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -.035em; }
+    .faq-content { padding-block: clamp(28px, 5vw, 52px); }
+    .faq-content h2 { margin: 0 0 14px; font-size: 24px; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-of-type { border-top: 1px solid var(--line); }
+    summary { padding: 14px 4px; font-weight: 700; color: var(--blue); cursor: pointer; }
+    summary:focus-visible, .faq-content a:focus-visible { outline: 3px solid var(--bright); outline-offset: 2px; }
+    details p { margin: 0; padding: 0 4px 16px 24px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" aria-label="Casentric homepage">
+      <img class="site-header__logo" src="assets/casentric-logo.png" width="965" height="433" alt="">
+    </a>
+    <button class="site-header__menu" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+    <nav class="site-header__links" id="site-navigation" aria-label="Page navigation">
+      <a href="index.html">Home</a>
+      <a href="CaseXpert-Platform-Refined.html">CaseXpert® Platform</a>
+      <a href="faq.html" aria-current="page">FAQs</a>
+    </nav>
+    <a class="site-header__action" href="index.html#talk">Start a Conversation</a>
+  </header>
+  <main>
+    <div class="faq-intro">
+      <div class="faq-wrap">
+        <h1>Frequently Asked Questions</h1>
+      </div>
+    </div>
+    <section class="faq-wrap faq-content" aria-labelledby="getting-started">
+      <h2 id="getting-started">Getting started</h2>
+      <details>
+        <summary>How does the CaseXpert® platform fit with our existing workflows?</summary>
+        <p>We can discuss where evaluation and negotiation planning fit into your current claims process, including your existing tools and authority practices.</p>
+      </details>
+      <details>
+        <summary>What training is available for our team?</summary>
+        <p>CaseXpert® School provides medical review and negotiation training. A discussion can help identify the skills and support your team needs.</p>
+      </details>
+      <details>
+        <summary>What should we discuss before implementation?</summary>
+        <p>Bring your data handling, security review, integration and rollout requirements to the conversation so they can be addressed before any decision.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
