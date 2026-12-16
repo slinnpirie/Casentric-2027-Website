@@ -39,7 +39,7 @@ html {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: clamp(16px, 2vw, 28px);
+  gap: clamp(12px, 1.5vw, 24px);
 }
 
 .site-header__links a:hover {
