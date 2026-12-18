@@ -28,6 +28,11 @@
 .capability-card p{margin:0;color:var(--ink);line-height:1.5}
 @media(max-width:400px){.capability-card{grid-template-columns:1fr;gap:4px}}
 #why .head{max-width:none}
+#results .results-metric{display:block;font-family:Montserrat,Arial,sans-serif;font-size:clamp(28px,3.5vw,44px);line-height:1.15;color:var(--blue);margin-bottom:10px}
+#results .metric-qualifier{font-size:.56em;white-space:nowrap}
+#results .card h3{font-size:18px;margin:0}
+#results .results-attribution{font-size:14px;font-weight:700}
+#results .results-note{font-size:14px;color:var(--muted);margin:12px 0 0}
 </style>
 <link rel="stylesheet" href="assets/site-colors.css">
 <link rel="stylesheet" href="assets/site-header.css">
@@ -62,7 +67,24 @@
     <div class="eyebrow">Customer experience</div>
     <h2>What a stronger process can mean financially.</h2>
     <p>An effective resolution process connects settlements with what the evidence proves.</p>
-    <a class="btn" href="CaseXpert-Platform-Refined.html#results">See CaseXpert® Customer Results →</a>
+    <div class="cards">
+      <div class="card">
+        <strong class="results-metric">25%</strong>
+        <h3>Reduction in settlements</h3>
+        <p class="results-attribution">Customer-reported</p>
+      </div>
+      <div class="card">
+        <strong class="results-metric">80% → 30%</strong>
+        <h3>Share of settlements at policy limits</h3>
+        <p class="results-attribution">Customer-reported</p>
+      </div>
+      <div class="card">
+        <strong class="results-metric">50% <span class="metric-qualifier">less time</span></strong>
+        <h3>Claim evaluation time</h3>
+        <p class="results-attribution">Customer-reported</p>
+      </div>
+    </div>
+    <p class="results-note">Historical customer results. Results vary.</p>
   </div>
 </section>
 <section class="section" id="assessment"><div class="wrap"><div class="review-head"><div class="eyebrow">Explore Your Process</div><h2>Where is there room to improve your resolution process?</h2><p>Take a closer look at five critical points in your organization's approach to bodily injury claim resolution.</p></div><div class="review-shell" id="process-review" aria-label="Interactive resolution process review"></div><p class="review-note">No contact information required. Designed to help you reflect on your existing practices, not a validated performance assessment.</p><noscript><p>Enable JavaScript to use the interactive review.</p></noscript></div></section>
