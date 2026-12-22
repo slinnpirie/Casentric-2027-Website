@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/casexpert",
+      "destination": "/CaseXpert-Platform-Refined.html",
+      "permanent": true
+    },
+    {
+      "source": "/reporting-gallery",
+      "destination": "/CaseXpert-Platform-Refined.html#signal",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/casexpert-wix-source.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
